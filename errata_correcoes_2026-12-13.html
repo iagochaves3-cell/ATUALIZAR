@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de correções 13/12/2026</title><style>body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;margin:0;background:#fff;color:#16202a}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.7rem;line-height:1.15}h2{margin-top:2rem;border-bottom:2px solid #18304a;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;display:block;overflow-x:auto}th,td{border:1px solid #d5dde4;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eef2f6}
+nav a{margin-right:14px}blockquote{background:#fff4d6;margin:0;padding:8px 12px;border-left:4px solid #c8930a}code{overflow-wrap:anywhere}</style></head><body><main>
+<h1>Relatório de correções e lacunas, 13/12/2026</h1>
+<p>Errata do acervo de referência pediátrica. Os arquivos originais foram preservados; as correções clínicas estão aqui e no guia de ITU regenerado (<a href="diretriz_aap_2026_itu_pediatrica.pdf">PDF</a>). Material de apoio: não substitui protocolo institucional nem validação farmacêutica local.</p>
+<nav><a href="#dossie">Dossiê Folha de Parada</a><a href="#itu">Guia ITU AAP 2026</a><a href="04_folha-de-parada_Dossie_Integral.html">Dossiê original</a></nav>
+<section id="dossie"><h1>Auditoria clínica — Dossiê "Folha de Parada" (arquivo 04/07, versão salva 35, commit 9ca6913)</h1>
+<p><strong>Escopo:</strong> dados posológicos de <code>app/clinical-data.ts</code> (p. 29–63), perfil do paciente (<code>app/patient-profile.ts</code>, p. 128–130), interface (<code>app/page.tsx</code>, p. 120–126), testes (p. 330–333) e catálogo anexo de 555 medicamentos (p. 376 em diante).
+<strong>Método:</strong> leitura integral do motor de cálculo e dos 55 itens clínicos. Cada dose foi comparada com a fonte citada pelo próprio item e com a referência vigente (AHA PALS 2025, CHOP, Starship, Broselow, bulas). Toda a aritmética foi recalculada: dose × peso, volume = dose ÷ concentração, preparo de bolsas e conversões mL/h.
+<strong>Data da auditoria:</strong> 13/12/2026. Esta auditoria não substitui a validação farmacêutica e clínica local.</p>
+<h2>1. Resumo</h2>
+<ul>
+<li><strong>Itens conferidos sem erro (resumo):</strong> adrenalina PCR (0,01 mg/kg, máx. 1 mg, 0,1 mg/mL); amiodarona (5 mg/kg, máx. 300 mg na 1ª dose e 150 mg nas seguintes, exatamente como no algoritmo PALS 2025); lidocaína 1 mg/kg; atropina 0,02 mg/kg com mínimo de 0,1 mg e máximo de 0,5 mg (PALS 2025); adenosina 0,1/0,2 mg/kg (máx. 6/12 mg); desfibrilação 2 → 4 → ≥4 J/kg até 10 J/kg ou dose adulta; cardioversão 0,5–1 → 2 J/kg; cristaloide 10–20 mL/kg; Holliday–Segar 100/50/20 com teto de 2.400 mL/dia; levetiracetam 60 mg/kg (máx. 4.500 mg); fosfenitoína 20 mg PE/kg (máx. 1.500); valproato 40 mg/kg (máx. 3.000); NaCl 3% (2–5 mL/kg; 0,1–1 mL/kg/h); manitol 0,5–1 g/kg; adrenalina IM 0,01 mg/kg (máx. 0,5 mg); salbutamol; ipratrópio; magnésio 50 mg/kg (máx. 2 g); dexametasona 0,6 mg/kg; adrenalina nebulizada 0,5 mL/kg (máx. 5 mL); SG10% 2 mL/kg; bicarbonato 1 mEq/kg; naloxona 0,1 mg/kg (máx. 2 mg); emulsão lipídica 1,5 mL/kg + 0,25 mL/kg/min; insulina 0,05–0,1 U/kg/h sem bolus; cefepima, meropeném e ceftriaxona para meningite; fórmulas de TOT para ≥1 ano (idade/4 + 3,5 com cuff; idade/4 + 4 sem cuff; profundidade idade/2 + 12); tamanhos de supraglótico.</li>
+<li><strong>Preparos de infusão recalculados (todos corretos):</strong> noradrenalina 4 mg/100 mL = 40 mcg/mL; adrenalina 1 mg/100 mL = 10 mcg/mL; dobutamina 250 mg/100 mL = 2,5 mg/mL; milrinona 20 mg/100 mL = 200 mcg/mL; dopamina 160 mg/50 mL = 3,2 mg/mL; fentanil 500 mcg/100 mL = 5 mcg/mL; dexmedetomidina 400 mcg/100 mL = 4 mcg/mL; midazolam, morfina e rocurônio 100 mg/100 mL = 1 mg/mL. A fórmula de vazão (dose × peso ÷ concentração × 60) está correta. Exemplo: noradrenalina 0,1 mcg/kg/min em 20 kg = 3 mL/h.</li>
+<li><strong>Achados confirmados:</strong> 9 (0 críticos, 5 moderados, 4 menores).</li>
+<li><strong>Itens "a confirmar":</strong> 6.</li>
+<li><strong>Lacunas relevantes:</strong> 12, além das marcações <em>off label</em> que faltam.</li>
+</ul>
+<h2>2. Achados confirmados</h2>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Item</th>
+<th>Valor no dossiê</th>
+<th>Valor correto/recomendado</th>
+<th>Fonte</th>
+<th>Gravidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61 (<code>equipmentEstimates</code>, l. 1949–1951)</td>
+<td>Tamanho do TOT em lactentes de 1 a 12 meses (calculado só pelo peso)</td>
+<td>Com cuff: 3,5 mm de 4 a 8 kg e 4,0 mm de 8 a 15 kg. Sem cuff: valor com cuff + 0,5 mm, ou seja, 4,0 e 4,5 mm.</td>
+<td>Broselow: com cuff 3,0 mm abaixo de 8 kg e de 8–9 kg, 3,5 mm de 10–11 kg; sem cuff 3,5 mm (abaixo de 10 kg) e 4,0 mm (10–11 kg). A folha superestima o tubo em 0,5 a 1,0 mm. Risco de laringoscopia com tubo grande, trauma subglótico e troca do tubo. Sugestão: tabela por peso alinhada a Broselow/PALS, ou 3,0–3,5 mm com cuff para menores de 1 ano.</td>
+<td>Broselow (folha por cor): https://lifesavercpr.net/wp-content/uploads/2012/05/Broselow-Tape-Sheet.pdf ; PALS 2020 (aceita tubo com e sem cuff): https://cpr.heart.org/-/media/cpr2-files/course-materials/2020-pals/2020-course-materials/pals_science-summary_table_ucm_506835.pdf</td>
+<td>Moderado</td>
+</tr>
+<tr>
+<td>51–52 (l. 1411–1429), 37 (l. 549–562), teste p. 331</td>
+<td>Lorazepam: bloqueio da conversão para mL</td>
+<td>O <code>blockedReason</code> diz "não há apresentação injetável confirmada na fotografia CMED". Mesmo assim, o motor converte para mL (o teste espera 0,6 mL em 12 kg), porque <code>presentationOptions</code> tem 2 e 4 mg/mL.</td>
+<td>Contradição interna: o texto de bloqueio não corresponde ao comportamento. Ou o produto é confirmado na bula ANVISA e o <code>blockedReason</code> é removido, ou a conversão é bloqueada de fato. A aritmética está correta: 1,2 mg ÷ 2 mg/mL = 0,6 mL.</td>
+<td>Código do próprio dossiê; auditoria CMED interna (p. 31)</td>
+<td>Moderado</td>
+</tr>
+<tr>
+<td>52–53 (l. 1446–1500), 37–38</td>
+<td>Fosfenitoína e valproato IV: mesma incoerência</td>
+<td><code>doseOnlyBolus</code> com bloqueio "não confirmada na CMED", mas o volume é calculado: 4,8 mL nos dois casos, conforme os testes da p. 331.</td>
+<td>O mesmo do item anterior. Também confirmar se esses produtos existem no Brasil (ver itens "a confirmar").</td>
+<td>Código do próprio dossiê</td>
+<td>Moderado</td>
+</tr>
+<tr>
+<td>61–62 (<code>ventilationPlans</code>); 120/126 (<code>page.tsx</code>)</td>
+<td>Base de peso do volume corrente</td>
+<td>Um único campo "Peso real ou ideal" alimenta tanto a dose quanto o volume corrente (<code>ventilationWeight = weight</code>).</td>
+<td>O volume corrente deve usar o peso predito/ideal. Na obesidade, o peso real superestima o VT. Sugestão: campo separado e obrigatório de peso ideal para ventilação; o próprio aviso da p. 62 reconhece o risco.</td>
+<td>PALICC-2 (Pediatr Crit Care Med 2023): https://pmc.ncbi.nlm.nih.gov/articles/PMC9848214/</td>
+<td>Moderado</td>
+</tr>
+<tr>
+<td>58 (l. 1796–1804)</td>
+<td>Ácido tranexâmico: manutenção sem teto</td>
+<td>2 mg/kg/h por 8 h, sem máximo. Em 70 kg: 140 mg/h, ou 1.120 mg em 8 h.</td>
+<td>Limitar à dose adulta do CRASH-2: 1 g em 8 h, isto é, 125 mg/h. Ataque correto: 15 mg/kg (máx. 1 g); em 20 kg, 300 mg ÷ 50 mg/mL = 6 mL. A Starship não define teto para a manutenção, por isso a recomendação é extrapolada.</td>
+<td>Starship TXA (2025): https://www.starship.org.nz/guidelines/trauma-tranexamic-acid/ ; CRASH-2, Lancet 2010;376:23-32</td>
+<td>Moderado</td>
+</tr>
+<tr>
+<td>51 (l. 1394–1408)</td>
+<td>Midazolam na crise: dose e via atribuídas à CHOP</td>
+<td>Fonte citada: CHOP. "IN/IM 0,2 mg/kg (máx. 10 mg)" e "IV 0,1 mg/kg (máx. 4 mg)".</td>
+<td>O pathway CHOP (revisão de ago/2026) indica midazolam <strong>0,3 mg/kg IN/bucal (máx. 10 mg)</strong> e não lista midazolam IV. A dose de 0,2 mg/kg IM/IN vem de outras fontes (Stanford, AES). Corrigir a citação ou a dose, e sinalizar <strong>off label</strong> na via IN, como já é feito.</td>
+<td>CHOP: https://www.chop.edu/clinical-pathway/status-epilepticus-clinical-pathway ; Stanford: https://med.stanford.edu/content/dam/sm/peds/documents/Links/Pediatric%20Status%20Epilepticus%20Pathway-FINAL.pdf</td>
+<td>Menor</td>
+</tr>
+<tr>
+<td>52 (l. 1466–1478)</td>
+<td>Fenitoína: velocidade sem teto absoluto</td>
+<td>"Não exceder 1 mg/kg/min".</td>
+<td>Acrescentar o teto absoluto de 50 mg/min, aplicado a partir de cerca de 50 kg.</td>
+<td>Bula de fenitoína IV (DailyMed); Harriet Lane</td>
+<td>Menor</td>
+</tr>
+<tr>
+<td>57 (l. 1773–1776) e 39 (l. 643)</td>
+<td>Insulina na CAD: preparo descrito de duas formas</td>
+<td>No item: "50 U em 50 mL". Em <code>stockPreparation</code>: 100 U em 100 mL.</td>
+<td>As duas soluções dão 1 U/mL, mas o rótulo deve ser único para medicamento de alta vigilância. Padronizar um só preparo.</td>
+<td>ISPAD 2022: https://onlinelibrary.wiley.com/doi/10.1111/pedi.13406</td>
+<td>Menor</td>
+</tr>
+<tr>
+<td>44 (l. 983–1003)</td>
+<td>Lidocaína na PCR: sem teto e sem manutenção</td>
+<td>1 mg/kg, sem máximo e sem infusão.</td>
+<td>Teto usual de 100 mg por bolus e infusão de 20–50 mcg/kg/min após o retorno da circulação. O algoritmo PALS 2025 mantém 1 mg/kg.</td>
+<td>AHA PALS 2025, algoritmo de PCR: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-PALS-CA-LngDscrp-250729-Ed.pdf ; Harriet Lane</td>
+<td>Menor</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Itens a confirmar (não contabilizados como erro)</h2>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Item</th>
+<th>Observação</th>
+<th>Ação sugerida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37–38 (l. 579–585); catálogo p. 384</td>
+<td>Fenobarbital injetável 200 mg/mL</td>
+<td>O catálogo traz "200 mg/2 mL = 100 mg/mL" e também "200 mg/mL". A segunda forma parece leitura errada de "200 mg/2 mL". Se o produto disponível for 100 mg/mL e o usuário escolher 200 mg/mL, o volume cai à metade e a criança recebe <strong>metade da dose</strong>.</td>
+<td>Confirmar o registro ANVISA. Se não existir produto de 200 mg/mL, retirar a opção.</td>
+</tr>
+<tr>
+<td>51–53</td>
+<td>Lorazepam, fosfenitoína e valproato injetáveis no Brasil</td>
+<td>A auditoria CMED do próprio projeto não os localizou. Não se encontrou registro ativo na busca feita.</td>
+<td>Checar o portal de consulta de medicamentos da ANVISA. Se não houver registro, manter só a dose em mg ou sinalizar importação excepcional.</td>
+</tr>
+<tr>
+<td>46 (l. 1108–1126)</td>
+<td>Cetamina × escetamina</td>
+<td>Confirmado: o Ketamin® (Cristália) 50 mg/mL é <strong>escetamina</strong>, que não é equivalente à cetamina racêmica. Bloquear o volume está correto.</td>
+<td>Acrescentar a dose específica de escetamina conforme a bula brasileira (em geral cerca de metade da racêmica). Valor ainda não verificado. Fonte: https://www.cristalia.com.br/produto/341/bula-profissional</td>
+</tr>
+<tr>
+<td>56–57 (l. 1698–1711)</td>
+<td>Gluconato de cálcio</td>
+<td>50 mg/kg (0,5 mL/kg), máx. 3 g. O PALS e o MSD Manual usam 60 mg/kg (0,6 mL/kg), máx. 3 g. A QPEC usa 0,5 mL/kg com teto de volume menor.</td>
+<td>Alinhar à fonte citada (QPEC CREDD) e conferir o teto.</td>
+</tr>
+<tr>
+<td>58 (l. 1815–1827)</td>
+<td>Ceftriaxona na sepse sem foco no SNC</td>
+<td>50 mg/kg (máx. 2 g). Muitos protocolos usam 75–100 mg/kg (máx. 2 g) na dose inicial do choque séptico.</td>
+<td>Conferir com o protocolo institucional e a SBP.</td>
+</tr>
+<tr>
+<td>60 (l. 1873–1887)</td>
+<td>Vancomicina</td>
+<td>15 mg/kg sem teto por dose.</td>
+<td>Avaliar teto por dose ou dose de ataque conforme o protocolo AUC local (IDSA/ASHP 2020).</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Lacunas</h2>
+<h3>4.1 Fármacos ou condutas ausentes, importantes na PCR e na emergência pediátrica</h3>
+<p>O requisito R04.04 veda novas drogas. Estas lacunas são registradas para decisão clínica.</p>
+<ol>
+<li><strong>Diazepam</strong> IV e retal (5 mg/mL). É o benzodiazepínico mais disponível no Brasil e está no catálogo anexo. Retal 0,5 mg/kg (máx. 20 mg); IV 0,2–0,3 mg/kg (máx. 10 mg).</li>
+<li><strong>Cloreto de cálcio 10%</strong> (20 mg/kg = 0,2 mL/kg, máx. 2 g). Usado em PCR com hipocalcemia, hipercalemia ou intoxicação por bloqueador de canal de cálcio. Está no catálogo (1,36 mEq/mL).</li>
+<li><strong>Hidrocortisona</strong> para choque refratário a catecolaminas ou insuficiência adrenal (por exemplo, 50–100 mg/m² ou 2 mg/kg, máx. 100 mg), conforme a SSC pediátrica.</li>
+<li><strong>Vasopressina</strong> no choque refratário (uso especializado, <em>off label</em> pediátrico).</li>
+<li><strong>Via endotraqueal na PCR</strong> (adrenalina 0,1 mg/kg de 1 mg/mL, quando não há IV/IO). O algoritmo PALS 2025 não cita a via, mas ela ainda aparece em fichas Broselow. Decidir explicitamente se entra.</li>
+<li><strong>Hipercalemia:</strong> esquema completo (glicose + insulina, salbutamol, furosemida, resina). Hoje só há o cálcio.</li>
+<li><strong>Glucagon IM</strong> para hipoglicemia sem acesso venoso.</li>
+<li><strong>Dose de escetamina</strong> (ver seção 3).</li>
+<li><strong>Infusão de lidocaína e de amiodarona</strong> após o retorno da circulação ou na taquicardia com pulso (amiodarona 5 mg/kg em 20–60 min). Hoje o item só alerta "não usar este bolus".</li>
+<li><strong>Teto absoluto de velocidade</strong> para fenitoína (50 mg/min), fosfenitoína (pediatria: 2 mg PE/kg/min ou 150 mg PE/min, o que for menor; bula CEREBYX) e valproato.</li>
+<li><strong>Tabela neonatal</strong> (TOT 2,5/3,0/3,5 mm e profundidade NRP). Hoje os menores de 1 mês são bloqueados, o que é seguro, mas lactentes de 1–3 meses com menos de 4 kg dependem da tabela por peso.</li>
+<li><strong>Peso ideal separado</strong> para ventilação (ver seção 2).</li>
+</ol>
+<h3>4.2 Marcações <em>off label</em> que faltam</h3>
+<p>Hoje só a via IN do midazolam, o etomidato e o rocurônio/RSI estão sinalizados. Recomenda-se marcar como <strong>off label</strong>, conferindo na bula ANVISA:</p>
+<ul>
+<li><strong>Dexmedetomidina</strong> em infusão pediátrica: off label (bula sem indicação abaixo de 18 anos).</li>
+<li><strong>Salbutamol</strong> em nebulização contínua: off label.</li>
+<li><strong>Sulfato de magnésio</strong> IV na asma pediátrica: off label.</li>
+<li><strong>Adrenalina nebulizada</strong> no crupe (ampola 1 mg/mL): off label.</li>
+<li><strong>Ácido tranexâmico</strong> no trauma pediátrico: off label.</li>
+<li><strong>NaCl 3%</strong> na hipertensão intracraniana: off label.</li>
+<li><strong>Emulsão lipídica</strong> na toxicidade por anestésico local ou por outros xenobióticos: off label.</li>
+<li><strong>Cetamina/escetamina</strong> em infusão contínua para sedação e broncoespasmo: off label.</li>
+<li><strong>Milrinona</strong> pediátrica: off label (a bula não estabelece eficácia em pediatria).</li>
+<li><strong>Dexametasona</strong> no crupe: conferir na bula brasileira.</li>
+<li><strong>Midazolam IM</strong> na crise convulsiva: conferir na bula. A via IN já está sinalizada.</li>
+<li><strong>Vasopressina</strong> pediátrica, caso seja incluída: off label.</li>
+</ul>
+<h3>4.3 Observações estruturais</h3>
+<ul>
+<li>O teto da succinilcolina (150 mg) e a escolha explícita entre 1 e 2 mg/kg estão adequados.</li>
+<li>O bloqueio do cálculo sem idade confirmada também está adequado.</li>
+<li><strong>Desfibrilação:</strong> a ERC 2025 usa 4 J/kg em todos os choques e a AHA usa 2 → 4 J/kg. A folha segue a AHA, o que está coerente com a fonte citada.</li>
+</ul>
+<h2>5. Fontes principais</h2>
+<ul>
+<li>AHA PALS 2025, algoritmo de PCR (texto): https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-PALS-CA-LngDscrp-250729-Ed.pdf</li>
+<li>AHA PALS 2025, bradicardia: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf</li>
+<li>CHOP Status Epilepticus Pathway (revisão de ago/2026): https://www.chop.edu/clinical-pathway/status-epilepticus-clinical-pathway</li>
+<li>Starship, ácido tranexâmico no trauma (2025): https://www.starship.org.nz/guidelines/trauma-tranexamic-acid/</li>
+<li>Broselow, folha por cor: https://lifesavercpr.net/wp-content/uploads/2012/05/Broselow-Tape-Sheet.pdf</li>
+<li>Cristália, bula do Ketamin (escetamina): https://www.cristalia.com.br/produto/341/bula-profissional</li>
+<li>PALICC-2: https://pmc.ncbi.nlm.nih.gov/articles/PMC9848214/</li>
+</ul>
+<h2>6. Preenchimento dos itens "a confirmar" (revisão complementar 13/12/2026)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Conduta recomendada</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fenobarbital injetável</td>
+<td>Apresentação nacional: <strong>100 mg/mL (ampola 200 mg/2 mL, Fenocris®)</strong>. Remover a opção "200 mg/mL" do seletor. Dose de ataque 20 mg/kg IV (máx. 1.000 mg), infusão ≤ 1–2 mg/kg/min (máx. 50 mg/min). Exemplo 10 kg: 200 mg ÷ 100 mg/mL = <strong>2 mL</strong>.</td>
+<td>Bula Fenocris (Cristália); Harriet Lane; ACEP/AES 2016</td>
+</tr>
+<tr>
+<td>Lorazepam, fosfenitoína e valproato IV</td>
+<td>Sem registro injetável ativo localizado no Brasil. Exibir apenas a dose em mg, com aviso "importação excepcional / não disponível no Brasil", e bloquear a conversão para mL (coerente com o <code>blockedReason</code>).</td>
+<td>Consulta ANVISA; auditoria CMED do projeto</td>
+</tr>
+<tr>
+<td>Escetamina (Ketamin®)</td>
+<td>Escetamina tem potência cerca de 2 vezes maior que a cetamina racêmica. Indução/analgossedação IV: <strong>0,5–1 mg/kg</strong>; IM: 2–4 mg/kg. Uso pediátrico em infusão: <strong>off label</strong>. Exemplo 20 kg: 10–20 mg ÷ 50 mg/mL = <strong>0,2–0,4 mL</strong>.</td>
+<td>Bula Ketamin (Cristália)</td>
+</tr>
+<tr>
+<td>Gluconato de cálcio 10%</td>
+<td>Alinhar ao PALS: <strong>60 mg/kg (0,6 mL/kg), máx. 3 g (30 mL)</strong>, IV/IO lento. Exemplo 10 kg: 600 mg = <strong>6 mL</strong>.</td>
+<td>AHA PALS; MSD Manual</td>
+</tr>
+<tr>
+<td>Ceftriaxona na sepse sem foco no SNC</td>
+<td><strong>100 mg/kg na 1ª dose (máx. 2 g)</strong>; meningite 100 mg/kg/dia (máx. 4 g/dia). Exemplo 15 kg: 1.500 mg.</td>
+<td>Surviving Sepsis Campaign Pediatrics 2020; Red Book</td>
+</tr>
+<tr>
+<td>Vancomicina</td>
+<td>15 mg/kg/dose 6/6h (60 mg/kg/dia); ajustar por AUC/nível sérico. Dose de ataque: o consenso de 2020 considera os dados insuficientes para recomendá-la em crianças não obesas (a faixa de 20–35 mg/kg é recomendação para adultos críticos). Respeitar o teto institucional por dose.</td>
+<td>IDSA/ASHP/PIDS/SIDP 2020 (Am J Health Syst Pharm 2020;77:835-864)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Todas as contas desta seção foram refeitas três vezes: dose × peso e depois volume = dose ÷ concentração. Esta errata não altera o dossiê arquivado. Ela deve orientar a próxima versão do aplicativo Folha de Parada.</p>
+</blockquote></section><hr><section id="itu"><h1>Auditoria do "Guia de Plantao AAP 2026 - ITU pediatrica" (Untitled.ipynb, celula 1)</h1>
+<p>Fonte primaria lida na integra (PDF oficial): AAP. Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8 Days to 5 Years of Age. Pediatrics 2026;158(4):e2026078565 (PMID 42803578).
+Fontes de dose: AAP CPG Lactente Febril 8-60 dias (Pantell, Pediatrics 2021;148:e2021052228, KAS 12d/tabela de antimicrobianos), Red Book, Harriet Lane, Lexicomp/Neofax (doses neonatais). Nenhum arquivo do repositorio foi editado.</p>
+<p>Legenda: [OK] correto | [PARCIAL] correto mas incompleto/impreciso | [ERRO] incorreto | [FALTA] conteudo importante ausente</p>
+<hr />
+<h2>0. Estrutura real da diretriz (para conferir que nada foi omitido)</h2>
+<p>8 KAS (2 fortes, 6 condicionais):</p>
+<table>
+<thead>
+<tr>
+<th>KAS</th>
+<th>Texto (resumo fiel)</th>
+<th>Forca / certeza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Criancas sem complexidade medica de 2 a 24 meses com febre sem foco identificado e de 2 a 5 anos com sintomas sugestivos de ITU (disuria, urgencia/polaciuria de inicio recente): avaliacao medica para ITU em ate 72 h do inicio dos sintomas, em vez de observacao mais longa. Remark 1: antecipar em maior risco de pielonefrite/lesao renal (anomalia GU estrutural conhecida - hidronefrose, RVU -, ITU febril previa, sintomas de pielonefrite como dor em flanco). Remark 2: o mesmo principio vale para criancas medicamente complexas.</td>
+<td>Condicional, baixa</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Curso curto (&lt;=7 d) em vez de &gt;7 d. Remarks: 3-5 d em &gt;=2 anos com ITU nao febril/cistite sem anomalia; 5-7 d em 2-24 meses; 5-7 d em &gt;=2 anos com pielonefrite (febre &gt;=39 C / 102,2 F); alto risco (8 d-2 meses, anomalia GU, bacteremia, falha de resposta): curso mais prolongado (7-14 d no texto/Box; "&gt;7 d" na lista-resumo).</td>
+<td>Condicional, baixa</td>
+</tr>
+<tr>
+<td>3A</td>
+<td>8 a 28 dias com ITU: antibiotico parenteral com transicao precoce para oral apos melhora clinica, em vez de parenteral exclusivo.</td>
+<td>Condicional, muito baixa</td>
+</tr>
+<tr>
+<td>3B</td>
+<td>&gt;28 dias e &lt;5 anos: antibiotico ORAL em vez de parenteral ou sequencial que exija internacao. Remarks: sequencial = parenteral inicial seguido de oral; tratamento ambulatorial encorajado; se duvida sobre acesso a farmacia, pode-se dar dose unica parenteral antes do oral. Subgrupos em que parenteral/sequencial pode ser apropriado: &lt;28 d, bacteremia, criticamente enfermo, intolerancia a VO.</td>
+<td>FORTE, muito baixa</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&lt;5 anos com 1a ITU febril: realizar US renal e de bexiga (RBUS) para detectar anomalias estruturais ou achados associados a RVU, NAO para detectar o RVU em si.</td>
+<td>FORTE, baixa</td>
+</tr>
+<tr>
+<td>5A</td>
+<td>Contra UCM (VCUG) de rotina apos 1a ITU febril em &lt;5 anos com RBUS normal. Remark: opcao de UCM na 1a ITU em subgrupos (idade &lt;1 mes, agente nao E. coli, menino circuncidado, curso atipico/complicado incl. choque septico/UTI, seguimento pouco confiavel).</td>
+<td>Condicional (alta certeza de acuracia, baixa de efeito)</td>
+</tr>
+<tr>
+<td>5B</td>
+<td>Oferecer UCM: anomalia clinicamente relevante na RBUS apos 1a ITU febril; TODA crianca &lt;2 anos com 2a ITU febril; &gt;=2 anos com 2a ITU febril sem outro fator explicativo (ex.: BBD). Remark: em RVU + anomalias, educar a familia para deteccao precoce de novas ITU.</td>
+<td>Condicional</td>
+</tr>
+<tr>
+<td>6</td>
+<td>RVU de baixo risco: contra profilaxia antibiotica continua (CAP) de rotina. Baixo risco = RVU grau I-II E ausencia de BBD (exceto constipacao funcional), criterios de Roma. Grau III = categoria incerta; CAP e opcao razoavel conforme valores da familia. Alto risco (CAP e opcao): grau IV-V, refluxo intrarrenal, cicatriz/nefropatia, anomalias estruturais/corticais renais/ureterais, pielonefrite recorrente, bacteremia com internacao em UTI, BBD (exceto constipacao funcional). Alto risco e outras anomalias nao cobertas -&gt; encaminhar a urologia/nefrologia pediatrica.</td>
+<td>Condicional, baixa</td>
+</tr>
+</tbody>
+</table>
+<p>4 Good Practice Statements (GPS):
+1. Toda decisao sobre CAP deve ser feita por decisao compartilhada com a familia.
+2. Sempre que possivel, criancas com RVU e/ou anomalias que aumentem risco de ITU/cicatriz devem ser encaminhadas a urologia e/ou nefrologia pediatrica (teleconsulta/e-consult se acesso limitado).
+3. Manejo do RVU pode incluir observacao, CAP, injecao endoscopica e reimplante ureteral, escolhidos com urologia/nefrologia por decisao compartilhada.
+4. BBD: em criancas com ITU, avaliar e tratar BBD (inclui constipacao) para reduzir recorrencia; historia/exame e ferramentas simples de rastreio; encaminhar se nao responder ao manejo habitual.</p>
+<hr />
+<h2>1. "O que mudou em 2026"</h2>
+<table>
+<thead>
+<tr>
+<th>Item do guia</th>
+<th>Veredito</th>
+<th>Comentario / texto correto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faixa etaria 8 d a 5 anos (sem complexidade previa)</td>
+<td>[OK]</td>
+<td>Ampliou de 2-24 meses (CPG 2011) para 8 d-5 a; populacao de "baixa complexidade medica" (exclui bexiga neurogenica, imunossupressao, prematuridade extrema, CAKUT conhecida etc.).</td>
+</tr>
+<tr>
+<td>Fim do criterio racial</td>
+<td>[OK]</td>
+<td>Introducao: painel removeu "race-based considerations of UTI diagnosis and treatment".</td>
+</tr>
+<tr>
+<td>Duplo corte empirico vs confirmacao</td>
+<td>[PARCIAL]</td>
+<td>Vale para 2 meses-5 anos (empirico &gt;=10 leuc/campo ou EL &gt;=2+; confirmacao &gt;=5 ou &gt;=1+). Em &lt;2 meses o limiar e unico (&gt;=5 leuc/campo ou EL &gt;=tracos).</td>
+</tr>
+<tr>
+<td>Antibiotico curto &lt;=7 d</td>
+<td>[OK]</td>
+<td>KAS 2 (condicional, baixa certeza).</td>
+</tr>
+<tr>
+<td>Foco em BBD</td>
+<td>[OK]</td>
+<td>E um GPS (nao KAS).</td>
+</tr>
+<tr>
+<td>[FALTA]</td>
+<td>-</td>
+<td>Corte de urocultura por cateter reduzido de 50.000 para &gt;=10.000 UFC/mL de patogeno unico; via ORAL como padrao em &gt;28 d (KAS 3B, forte); RBUS apos 1a ITU febril (KAS 4, forte); UCM nao rotineira (KAS 5A/5B); contra CAP no RVU de baixo risco (KAS 6).</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Tabela diagnostica (Tabela 1 da diretriz)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Veredito</th>
+<th>Correcao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 d a &lt;2 m: &gt;=5 leuc/campo OU EL &gt;=tracos</td>
+<td>[OK]</td>
+<td>Acrescentar "urina nao centrifugada (hpf)" - o texto diz que as contagens referem-se a urina nao centrifugada.</td>
+</tr>
+<tr>
+<td>8 d a &lt;2 m: &gt;=10.000 UFC/mL (cateter ou PSP)</td>
+<td>[OK]</td>
+<td>Acrescentar "de um unico patogeno".</td>
+</tr>
+<tr>
+<td>2 m a 5 a: empirico &gt;=10 leuc ou EL &gt;=2+; confirmacao &gt;=5 ou &gt;=1+</td>
+<td>[OK]</td>
+<td>Na confirmacao, a piuria vale "em qualquer metodo de coleta".</td>
+</tr>
+<tr>
+<td>2 m a 5 a: &gt;=10k cateter / &gt;=100k jato medio</td>
+<td>[OK]</td>
+<td>Jato medio apenas em crianca com controle esfincteriano (algoritmo &gt;24 m). Em 2-24 m a cultura e por cateter ("DO NOT CULTURE BAG URINE").</td>
+</tr>
+<tr>
+<td>[FALTA]</td>
+<td>-</td>
+<td>Nota da Tabela 1: limiares sao "ancoras de decisao", nao regras absolutas; dependem da probabilidade pre-teste (lactente toxemiado com EAS duvidoso: colher cultura e considerar tratamento empirico). Nitrito: alta especificidade, baixa sensibilidade, nao distingue bacteriuria assintomatica de ITU. Culturas polimicrobianas/nao uropatogenos = contaminacao. Se o laboratorio nao discrimina 5 vs 10 leuc/campo, decidir clinicamente.</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Regra do saco coletor</h2>
+<p>[PARCIAL]. A diretriz nao fez KAS sobre coleta sequencial; adota o KAS 4 do CPG Lactente Febril 2021 e o algoritmo 2-24 m: saco/miccao estimulada so para EAS; se EAS positivo, repetir EAS e colher cultura por cateter (ou PSP); "NAO cultivar urina de saco". "Obrigatoriamente" e aceitavel como regra de servico, mas incluir PSP e a proibicao explicita de cultura de saco. Em crianca com controle esfincteriano, jato medio e aceitavel para cultura (&gt;=100.000).</p>
+<p>Texto sugerido: "Saco coletor ou miccao estimulada: apenas para triagem (EAS). Se EAS positivo, colher EAS + urocultura por cateterismo (ou PSP) antes da 1a dose de antibiotico. NUNCA cultivar urina de saco coletor."</p>
+<h2>4. KAS 1 a 3B</h2>
+<table>
+<thead>
+<tr>
+<th>KAS</th>
+<th>Veredito</th>
+<th>Texto correto sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[ERRO parcial]</td>
+<td>Guia aplica "febre sem foco 2m-5a" e "toxemia". Correto: "Avaliar para ITU em ate 72 h do inicio dos sintomas: 2-24 meses com febre sem foco e 2-5 anos com sintomas urinarios (disuria, urgencia, polaciuria). Antecipar se anomalia GU conhecida (hidronefrose, RVU), ITU febril previa ou sinais de pielonefrite (dor em flanco). Recomendacao condicional, baixa certeza." (Toxemia/instabilidade: avaliacao imediata e conduta de bom senso, mas nao e o texto do KAS 1; em 8-60 d o algoritmo manda "avaliar imediatamente".)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[PARCIAL]</td>
+<td>"Curso curto (&lt;=7 d) em vez de &gt;7 d (condicional, baixa). 3-5 d: &gt;=2 anos, ITU nao febril (cistite), sem anomalia. 5-7 d: 2-24 meses; e &gt;=2 anos com pielonefrite. 7-14 d: 8 d-2 meses, anomalia GU, bacteremia ou resposta inadequada."</td>
+</tr>
+<tr>
+<td>3A</td>
+<td>[ERRO de forca]</td>
+<td>"Obrigatorio" esta errado: e recomendacao CONDICIONAL, certeza muito baixa. Texto: "8-28 dias: sugere-se antibiotico parenteral (IV/IM) com transicao precoce para VO apos melhora clinica, em vez de parenteral exclusivo (condicional, muito baixa)."</td>
+</tr>
+<tr>
+<td>3B</td>
+<td>[PARCIAL]</td>
+<td>"29 dias a &lt;5 anos: recomenda-se antibiotico ORAL em vez de parenteral ou sequencial com internacao (FORTE, muito baixa). Parenteral/sequencial se bacteremia, doenca critica/sepse ou intolerancia a VO. Se acesso a farmacia incerto: dose unica parenteral e seguir VO." (falta bacteremia e a dose unica parenteral).</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Tabela de antibioticos e doses</h2>
+<p>A diretriz AAP 2026 NAO traz tabela de doses. O que ela diz (secao VI.B): priorizar espectro estreito; em nao graves e sem complexidade, cefazolina ou cefalexina podem ser preferidas se sensibilidade local &gt;80-85%; alternativas (resistencia maior ou intolerancia): ceftriaxona, cefixima, SMX-TMP ou ciprofloxacino, conforme antibiograma local. Para 8-28 d remete ao CPG Lactente Febril 2021. Amoxicilina-clavulanato e gentamicina (&gt;28 d) NAO constam como opcoes empiricas da diretriz.</p>
+<h3>5.1 8 a 28 dias (CPG Lactente Febril 2021 + Red Book/Neofax, IG &gt;=35 sem, idade pos-natal &gt;7 d)</h3>
+<table>
+<thead>
+<tr>
+<th>Droga</th>
+<th>Guia</th>
+<th>Veredito</th>
+<th>Correto (mg/kg/dose, intervalo, max)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ampicilina</td>
+<td>150-200 mg/kg/dia IV 6/6h</td>
+<td>[ERRO]</td>
+<td>50 mg/kg/dose IV/IM 8/8h (= 150 mg/kg/dia). Se meningite: 75 mg/kg/dose 6/6h (= 300 mg/kg/dia). 200 mg/kg/dia 6/6h e posologia de &gt;1 mes.</td>
+</tr>
+<tr>
+<td>Gentamicina</td>
+<td>5 mg/kg/dia IV/IM 24/24h</td>
+<td>[PARCIAL]</td>
+<td>4 mg/kg/dose IV/IM 24/24h (CPG 2021; Neofax PNA &gt;7 d, IG &gt;=35 sem); Red Book aceita 4-5 mg/kg/dose 24/24h. Nivel serico se uso &gt;48 h ou disfuncao renal. Nao usar se suspeita de meningite.</td>
+</tr>
+<tr>
+<td>Alternativa a gentamicina</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>Ceftazidima 50 mg/kg/dose IV/IM 8/8h (= 150 mg/kg/dia), inclusive em meningite (8-28 d).</td>
+</tr>
+<tr>
+<td>Cefotaxima (se SNC)</td>
+<td>sem dose</td>
+<td>[PARCIAL]</td>
+<td>Dose neonatal 8-28 d: 50 mg/kg/dose IV 8/8h (meningite: 50 mg/kg/dose 6/6h = 200 mg/kg/dia). Indisponivel nos EUA (o CPG 2021 usa ceftazidima).</td>
+</tr>
+<tr>
+<td>Ceftriaxona 22-28 d</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>Opcao do CPG 2021 para ITU em 22-28 d: 50 mg/kg/dose IV/IM 24/24h. Contraindicada em neonatos prematuros (bula), com hiperbilirrubinemia e com calcio IV concomitante em &lt;=28 d; usar apenas em RN a termo (IG &gt;= 37 semanas).</td>
+</tr>
+<tr>
+<td>Transicao VO</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>Apos melhora clinica e conforme antibiograma (ex.: cefalexina 50-100 mg/kg/dia 6/6h). Duracao total 7-14 d.</td>
+</tr>
+</tbody>
+</table>
+<p>Aritmetica conferida: 50 x 3 = 150; 75 x 4 = 300; 50 x 4 = 200.</p>
+<h3>5.2 &gt;28 dias (VO) - Harriet Lane / Red Book / Lexicomp</h3>
+<table>
+<thead>
+<tr>
+<th>Droga</th>
+<th>Guia</th>
+<th>Veredito</th>
+<th>Correto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cefalexina</td>
+<td>50-100 mg/kg/dia VO 6/6h ou 8/8h</td>
+<td>[OK]</td>
+<td>12,5-25 mg/kg/dose 6/6h (ou 16,7-33,3 mg/kg/dose 8/8h); max 4 g/dia (1 g/dose). Bula FDA (secao 2.2): 25-50 mg/kg/dia, podendo dobrar (50-100 mg/kg/dia) em infeccoes graves - portanto dentro de bula ate 100 mg/kg/dia; respeitar 1 g/dose (ex.: 36 kg x 100 mg/kg/dia 8/8h = 1.200 mg/dose -&gt; limitar a 1 g). Conferir bula local para &lt;1 ano.</td>
+</tr>
+<tr>
+<td>Amoxicilina-clavulanato</td>
+<td>40-50 mg/kg/dia 8/8h</td>
+<td>[ERRO]</td>
+<td>Doses do componente amoxicilina. &lt; 12 semanas (bula AUGMENTIN): 30 mg/kg/dia 12/12h, somente suspensao 125 mg/5 mL. &gt;= 12 semanas: Formulacao 4:1 (125/31,25 ou 250/62,5 por 5 mL): 20-40 mg/kg/dia de amoxicilina 8/8h (6,7-13,3 mg/kg/dose), max 500 mg/dose. Formulacao 7:1 (200 ou 400/5 mL): 25-45 mg/kg/dia 12/12h (12,5-22,5 mg/kg/dose), max 875 mg/dose. 50 mg/kg/dia com 4:1 da clavulanato 12,5 mg/kg/dia (&gt;10 mg/kg/dia: mais diarreia). Nao e opcao empirica da AAP 2026; usar so se sensibilidade local/antibiograma.</td>
+</tr>
+<tr>
+<td>Cefixima</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>8 mg/kg/dia VO 1x/dia (ou 4 mg/kg/dose 12/12h), max 400 mg/dia. Off label em &lt;6 meses (bula).</td>
+</tr>
+<tr>
+<td>SMX-TMP</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>8-12 mg/kg/dia de TMP VO 12/12h (4-6 mg/kg/dose), max 160 mg TMP/dose. Contraindicado &lt;2 meses. So se resistencia local baixa.</td>
+</tr>
+<tr>
+<td>Ciprofloxacino</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>10-20 mg/kg/dose VO 12/12h (20-40 mg/kg/dia), max 750 mg/dose. Aprovado FDA para ITU complicada/pielonefrite 1-17 anos; off label em &lt;1 ano. Reservar (resistencia/intolerancia).</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 &gt;28 dias parenteral (bacteremia, doenca critica, intolerancia VO)</h3>
+<table>
+<thead>
+<tr>
+<th>Droga</th>
+<th>Guia</th>
+<th>Veredito</th>
+<th>Correto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cefazolina</td>
+<td>50-100 mg/kg/dia IV 8/8h</td>
+<td>[OK]</td>
+<td>16,7-33,3 mg/kg/dose 8/8h; max 2 g/dose (6 g/dia). Preferida se sensibilidade local &gt;80-85%.</td>
+</tr>
+<tr>
+<td>Ceftriaxona</td>
+<td>50-75 mg/kg/dia IV/IM 24/24h</td>
+<td>[OK]</td>
+<td>Max 2 g/dia (fora de meningite).</td>
+</tr>
+<tr>
+<td>Gentamicina</td>
+<td>sem dose</td>
+<td>[FALTA dose]</td>
+<td>5-7,5 mg/kg/dose IV 1x/dia (intervalo estendido; bula: 2-2,5 mg/kg/dose 8/8h - intervalo estendido e off label quanto ao intervalo), monitorizar funcao renal/nivel. Nao listada pela AAP 2026.</td>
+</tr>
+<tr>
+<td>Dose unica parenteral antes da VO</td>
+<td>-</td>
+<td>[FALTA]</td>
+<td>Ex.: ceftriaxona 50 mg/kg IM/IV dose unica se acesso a farmacia incerto (KAS 3B remark).</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Gram de gota (urina nao centrifugada)</h2>
+<p>[ERRO / sem respaldo na diretriz]. A AAP 2026 nao contem criterio de Gram nem cenario "sem urocultura"; o Gram aparece apenas como modalidade avaliada na revisao (PICO). Na literatura (relatorio tecnico AAP 2011; "enhanced UA" de Hoberman), &gt;=1 bacteria por campo de imersao em urina nao centrifugada correlaciona-se com ~&gt;=100.000 UFC/mL, mas e teste de TRIAGEM/apoio ao tratamento presuntivo, nao confirma ITU. Texto sugerido: "Gram de urina nao centrifugada (&gt;=1 bacteria/campo de imersao) + piuria aumenta a probabilidade de ITU e apoia o inicio empirico, mas NAO confirma o diagnostico nem substitui a urocultura (colher sempre que possivel antes do antibiotico). Criterio nao consta da diretriz AAP 2026."</p>
+<h2>7. Imagem, prevencao, checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Veredito</th>
+<th>Texto correto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KAS 4 "US renal apos 1a ITU febril &lt;5 a"</td>
+<td>[PARCIAL]</td>
+<td>"KAS 4 (forte): US renal e de bexiga (RBUS) apos a 1a ITU febril em &lt;5 anos, para anomalias estruturais - nao detecta/exclui RVU. Fazer apos resolucao do quadro agudo, salvo urgencia (suspeita de obstrucao, curso grave/atipico, seguimento incerto)."</td>
+</tr>
+<tr>
+<td>KAS 5 "UCM nao de rotina; se US alterado ou recorrencia"</td>
+<td>[PARCIAL]</td>
+<td>"KAS 5A: nao fazer UCM de rotina apos 1a ITU febril com RBUS normal. Opcao na 1a ITU: &lt;1 mes, agente nao E. coli, menino circuncidado, curso atipico (choque/UTI), seguimento incerto. KAS 5B: oferecer UCM se RBUS com anomalia relevante, em TODA crianca &lt;2 anos com 2a ITU febril, e em &gt;=2 anos com 2a ITU febril sem outro fator explicativo (ex.: BBD). UCM apos tratamento, ambulatorial; uretrocistossonografia contrastada (CeVUS) e alternativa onde disponivel."</td>
+</tr>
+<tr>
+<td>KAS 6 "contra CAP rotineira em baixo risco; tratar BBD"</td>
+<td>[PARCIAL]</td>
+<td>"KAS 6 (condicional): contra CAP de rotina no RVU de BAIXO RISCO (grau I-II sem BBD, exceto constipacao funcional). Grau III: CAP e opcao razoavel. RVU de alto risco (grau IV-V, refluxo intrarrenal, cicatriz, anomalia estrutural, pielonefrite recorrente, bacteremia com internacao em UTI pediatrica, BBD exceto constipacao funcional): CAP e opcao + encaminhar." BBD e um GPS separado.</td>
+</tr>
+<tr>
+<td>GPS (4)</td>
+<td>[FALTA]</td>
+<td>Decisao compartilhada sobre CAP; encaminhar RVU/anomalias a urologia/nefrologia; opcoes de manejo do RVU; avaliar e tratar BBD.</td>
+</tr>
+<tr>
+<td>Checklist "Cateter se &lt;2m"</td>
+<td>[PARCIAL]</td>
+<td>"Cultura por cateter (ou PSP) em quem nao tem controle esfincteriano (obrigatorio &lt;2 m; padrao 2-24 m); jato medio so com controle esfincteriano."</td>
+</tr>
+<tr>
+<td>Checklist "VO curto ou parenteral se RN"</td>
+<td>[PARCIAL]</td>
+<td>"8-28 d: parenteral com transicao precoce p/ VO (7-14 d); &gt;28 d: VO (5-7 d febril; 3-5 d cistite &gt;=2 a)."</td>
+</tr>
+<tr>
+<td>Checklist "Pedir US e orientar habito intestinal"</td>
+<td>[PARCIAL]</td>
+<td>"RBUS apos 1a ITU febril; rastrear/tratar BBD e constipacao; avisar o pediatra da crianca e conferir cultura em 48-72 h (suspender antibiotico se cultura negativa)."</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Outras observacoes</h2>
+<ul>
+<li>Titulo do cabecalho e textos usam acentos (Latin-1, aceitos pelo helvetica core) - OK; evitar "1ª"/"º"? Ambos sao Latin-1 (U+00AA, U+00BA) - OK.</li>
+<li>A lista-resumo da AAP diz "&gt;7 d" para alto risco e o texto/Box diz "7-14 d"; usar "7-14 d".</li>
+<li>Nenhum uso de dose acima das referencias, exceto ampicilina (intervalo/dose neonatal) e amoxicilina-clavulanato (dose/clavulanato).</li>
+</ul>
+<h2>Revisao pos-PR (13/12/2026)</h2>
+<ul>
+<li>Esquema neonatal 8-28 d separado: sem meningite (ampicilina + gentamicina ou ceftazidima) vs suspeita de meningite (ampicilina + cefotaxima, ceftazidima ou cefepima - cefepima off label &lt; 2 meses, 30 mg/kg/dose 12/12h em 8-28 d; sem gentamicina).</li>
+<li>Cefalexina: acrescentado teto de 1 g/dose; status de bula corrigido (bula FDA admite ate 100 mg/kg/dia em infeccao grave).</li>
+<li>Checklist: lactente febril de 8-60 dias exige avaliacao imediata (AAP 2021); a janela de 72 h do KAS 1 vale a partir de 2 meses.</li>
+<li>Amoxicilina-clavulanato: faixa &lt; 12 semanas separada (30 mg/kg/dia 12/12h, suspensao 125 mg/5 mL) e componente de calculo explicitado.</li>
+<li>KAS 6: criterios de alto risco qualificados (bacteremia com internacao em UTI; BBD exceto constipacao funcional), sem ampliar o grupo elegivel.</li>
+<li>Ceftriaxona 22-28 d: restrita a RN a termo; contraindicacao em prematuros explicitada (bula).</li>
+</ul></section></main></body></html>
